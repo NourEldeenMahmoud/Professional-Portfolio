@@ -17,6 +17,7 @@ const copy = {
     topLabel: "Back to top",
     work: "Work",
     about: "About",
+    experience: "Background",
     skills: "Skills",
     contact: "Contact",
     language: "العربية",
@@ -36,6 +37,12 @@ const copy = {
     educationValue: "BSc in progress / 2027",
     trainingLabel: "Professional training",
     trainingValue: "DEPI / 6 months",
+    proofPoints: [
+      ["07", "Selected projects"],
+      ["37", "Certificates"],
+      ["06", "Months of DEPI training"],
+      ["2027", "Expected graduation"],
+    ],
     workEyebrow: "Selected engineering work",
     workTitle: "Products first. Decisions visible.",
     workIntro:
@@ -52,49 +59,122 @@ const copy = {
     aboutEyebrow: "About",
     aboutTitle: "A clear technical center with useful range.",
     aboutBody:
-      "I am a software engineer focused on dependable backend and full-stack systems. My work spans product, data, security, desktop, mobile, and interactive projects while keeping .NET engineering, clear architecture, and careful validation at the center.",
-    principlesTitle: "How I approach the work",
-    principles: [
+      "I am a software engineer focused on dependable backend and full-stack systems. My work spans product, data, security, desktop, and mobile applications while keeping .NET engineering, clear architecture, and careful validation at the center.",
+    aboutBodySecondary:
+      "I currently specialize in ASP.NET Core applications, RESTful APIs, Entity Framework Core, payment integration, and background processing. I also use AI-assisted workflows deliberately to explore solutions and maintain high code-quality standards.",
+    capabilitiesTitle: "What I bring to a team",
+    capabilities: [
       [
-        "Make the system legible",
-        "Clear boundaries and evidence are more useful than hidden cleverness.",
+        "Backend systems",
+        "APIs, identity, payments, jobs, data access, and domain workflows.",
       ],
       [
-        "Treat constraints as design inputs",
-        "Platform, team, domain, and data limits shape the solution.",
+        "Full-stack delivery",
+        "Products carried from database and architecture through usable interfaces.",
       ],
       [
-        "Validate before presenting",
-        "Tests, review, repositories, and honest limitations support every claim.",
+        "Cross-platform range",
+        "Connected web, desktop, and mobile applications sharing one system.",
+      ],
+      [
+        "Engineering discipline",
+        "Clear boundaries, SOLID principles, documentation, tests, and review.",
       ],
     ],
     skillsEyebrow: "Technical profile",
     skillsTitle: "Tools organized around delivery.",
     skillGroups: [
-      ["Backend", "C#", ".NET 9", "ASP.NET Core", "Web API", "EF Core"],
-      ["Data & security", "SQL Server", "MongoDB", "JWT", "Identity", "Stripe"],
-      ["Frontend", "Angular", "TypeScript", "HTML", "CSS", "JavaScript"],
+      [
+        "Backend",
+        "C#",
+        ".NET 9",
+        "ASP.NET Core MVC",
+        "Web API",
+        "REST",
+        "EF Core",
+        "LINQ",
+        "Dapper",
+        "JWT",
+      ],
+      [
+        "Frontend",
+        "Angular",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Responsive Design",
+        "JavaScript",
+      ],
       [
         "Architecture",
-        "REST",
         "Clean Architecture",
         "N-tier",
-        "Repository",
-        "CI",
+        "3-Tier",
+        "Repository + Unit of Work",
+        "SOLID",
+      ],
+      ["Data", "SQL Server", "T-SQL", "MongoDB", "Database Design"],
+      [
+        "Delivery & tools",
+        "Git",
+        "Swagger",
+        "Postman",
+        "Stripe",
+        "Hangfire",
+        "Serilog",
+      ],
+      [
+        "AI-assisted development",
+        "Context Engineering",
+        "Harness Engineering",
+        "AI Workflows",
+        "Prompt Design",
+        "Cursor",
+        "Claude",
+        "OpenCode",
       ],
     ],
-    journeyEyebrow: "Education & training",
-    journeyTitle: "Building the foundation deliberately.",
+    journeyEyebrow: "Education, training & credentials",
+    educationCardLabel: "Academic foundation",
     degree: "Bachelor in Computer Science",
     academy: "MET Academy, Mansoura, Egypt",
     graduation: "Expected graduation / 2027",
+    gpa: "GPA / 3.2",
+    courseworkTitle: "Relevant coursework",
+    coursework: [
+      "Software Engineering",
+      "System Analysis & Design",
+      "Web Programming",
+      "Mobile App Development",
+      "Database Management",
+      "Data Structures & Algorithms",
+    ],
+    trainingCardLabel: "Professional training / 6 months",
     training: "Digital Egypt Pioneers Initiative (DEPI)",
-    trainingTrack: "Full Stack .NET Web Developer / 6 months",
+    trainingTrack: "Full Stack .NET Web Developer",
+    trainingDescription:
+      "A national upskilling initiative combining technical software-development training with hands-on project work.",
+    trainingOutcome:
+      "Graduation project / Bookify, a full-stack hotel reservation system.",
+    credentialsTitle: "Selected credentials",
+    credentialsIntro:
+      "A verified learning record spanning 37 completed course and program certificates.",
+    credentials: [
+      "DEPI — Full Stack .NET Web Developer",
+      "DEPI — Business English Track",
+      "Entity Framework Core Fundamentals",
+      "Introduction to RESTful API",
+      "Secure APIs with JWT, Roles & Policies",
+      "SOLID Principles",
+      "Database Fundamentals & T-SQL",
+    ],
     contactEyebrow: "Contact",
     contactTitle: "Let’s discuss the engineering work.",
     contactBody:
       "I am targeting junior .NET backend and full-stack roles, internships, and engineering opportunities where careful implementation and continued learning matter.",
     email: "Email",
+    whatsapp: "WhatsApp",
     linkedin: "LinkedIn",
     github: "GitHub",
     footer: "Nour Eldeen Mahmoud / Software Engineer",
@@ -106,6 +186,7 @@ const copy = {
     topLabel: "العودة إلى الأعلى",
     work: "الأعمال",
     about: "عني",
+    experience: "التعليم",
     skills: "المهارات",
     contact: "التواصل",
     language: "English",
@@ -125,6 +206,12 @@ const copy = {
     educationValue: "بكالوريوس قيد الدراسة / 2027",
     trainingLabel: "التدريب المهني",
     trainingValue: "DEPI / 6 أشهر",
+    proofPoints: [
+      ["07", "مشاريع مختارة"],
+      ["37", "شهادة"],
+      ["06", "أشهر من تدريب DEPI"],
+      ["2027", "التخرج المتوقع"],
+    ],
     workEyebrow: "أعمال هندسية مختارة",
     workTitle: "المنتج أولاً. والقرارات واضحة.",
     workIntro:
@@ -142,45 +229,117 @@ const copy = {
     aboutTitle: "مركز تقني واضح ونطاق عملي مفيد.",
     aboutBody:
       "أنا مهندس برمجيات أركز على أنظمة الباك إند والفل ستاك الموثوقة. يمتد عملي عبر المنتجات والبيانات والأمان وتطبيقات سطح المكتب والموبايل، مع بقاء هندسة .NET والمعمارية الواضحة والتحقق الدقيق في المركز.",
-    principlesTitle: "كيف أتعامل مع العمل",
-    principles: [
-      ["اجعل النظام مفهوماً", "الحدود الواضحة والأدلة أنفع من الذكاء المخفي."],
+    aboutBodySecondary:
+      "أتخصص حالياً في تطبيقات ASP.NET Core وواجهات RESTful API وEntity Framework Core وتكامل المدفوعات ومعالجة المهام الخلفية. كما أستخدم سير عمل مدعوماً بالذكاء الاصطناعي لاستكشاف الحلول والحفاظ على جودة الكود.",
+    capabilitiesTitle: "ما أقدمه للفريق",
+    capabilities: [
       [
-        "عامل القيود كمدخلات تصميم",
-        "قيود المنصة والفريق والنطاق والبيانات تشكل الحل.",
+        "أنظمة الباك إند",
+        "واجهات API والهوية والمدفوعات والمهام والبيانات وتدفقات النطاق.",
       ],
       [
-        "تحقق قبل العرض",
-        "تدعم الاختبارات والمراجعة والمستودعات والقيود الصريحة كل ادعاء.",
+        "تنفيذ فل ستاك",
+        "منتجات تمتد من قاعدة البيانات والمعمارية إلى واجهات قابلة للاستخدام.",
       ],
+      [
+        "نطاق متعدد المنصات",
+        "تطبيقات ويب وسطح مكتب وموبايل متصلة بنظام مشترك.",
+      ],
+      ["انضباط هندسي", "حدود واضحة ومبادئ SOLID وتوثيق واختبارات ومراجعة."],
     ],
     skillsEyebrow: "الملف التقني",
     skillsTitle: "أدوات منظمة حول التنفيذ.",
     skillGroups: [
-      ["الباك إند", "C#", ".NET 9", "ASP.NET Core", "Web API", "EF Core"],
       [
-        "البيانات والأمان",
-        "SQL Server",
-        "MongoDB",
+        "الباك إند",
+        "C#",
+        ".NET 9",
+        "ASP.NET Core MVC",
+        "Web API",
+        "REST",
+        "EF Core",
+        "LINQ",
+        "Dapper",
         "JWT",
-        "Identity",
-        "Stripe",
       ],
-      ["الواجهات", "Angular", "TypeScript", "HTML", "CSS", "JavaScript"],
-      ["المعمارية", "REST", "Clean Architecture", "N-tier", "Repository", "CI"],
+      [
+        "الواجهات",
+        "Angular",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Responsive Design",
+        "JavaScript",
+      ],
+      [
+        "المعمارية",
+        "Clean Architecture",
+        "N-tier",
+        "3-Tier",
+        "Repository + Unit of Work",
+        "SOLID",
+      ],
+      ["البيانات", "SQL Server", "T-SQL", "MongoDB", "Database Design"],
+      [
+        "أدوات التنفيذ",
+        "Git",
+        "Swagger",
+        "Postman",
+        "Stripe",
+        "Hangfire",
+        "Serilog",
+      ],
+      [
+        "تطوير مدعوم بالذكاء الاصطناعي",
+        "Context Engineering",
+        "Harness Engineering",
+        "AI Workflows",
+        "Prompt Design",
+        "Cursor",
+        "Claude",
+        "OpenCode",
+      ],
     ],
-    journeyEyebrow: "التعليم والتدريب",
-    journeyTitle: "بناء الأساس بصورة مقصودة.",
+    journeyEyebrow: "التعليم والتدريب والشهادات",
+    educationCardLabel: "الأساس الأكاديمي",
     degree: "بكالوريوس علوم الحاسب",
     academy: "أكاديمية MET، المنصورة، مصر",
     graduation: "التخرج المتوقع / 2027",
+    gpa: "المعدل التراكمي / 3.2",
+    courseworkTitle: "المقررات ذات الصلة",
+    coursework: [
+      "هندسة البرمجيات",
+      "تحليل وتصميم النظم",
+      "برمجة الويب",
+      "تطوير تطبيقات الموبايل",
+      "إدارة قواعد البيانات",
+      "هياكل البيانات والخوارزميات",
+    ],
+    trainingCardLabel: "تدريب مهني / 6 أشهر",
     training: "مبادرة رواد مصر الرقمية (DEPI)",
-    trainingTrack: "مطور ويب Full Stack .NET / 6 أشهر",
+    trainingTrack: "مطور ويب Full Stack .NET",
+    trainingDescription:
+      "مبادرة وطنية للتأهيل تجمع بين التدريب التقني في تطوير البرمجيات والعمل التطبيقي على المشاريع.",
+    trainingOutcome:
+      "مشروع التخرج / Bookify، نظام فل ستاك متكامل لحجز الفنادق.",
+    credentialsTitle: "شهادات مختارة",
+    credentialsIntro: "سجل تعلم موثق يضم 37 شهادة برنامج ودورة مكتملة.",
+    credentials: [
+      "DEPI — مطور ويب Full Stack .NET",
+      "DEPI — مسار اللغة الإنجليزية للأعمال",
+      "أساسيات Entity Framework Core",
+      "مقدمة في RESTful API",
+      "تأمين API باستخدام JWT والأدوار والسياسات",
+      "مبادئ SOLID",
+      "أساسيات قواعد البيانات وT-SQL",
+    ],
     contactEyebrow: "التواصل",
     contactTitle: "لنناقش العمل الهندسي.",
     contactBody:
       "أستهدف أدوار الباك إند والفل ستاك للمبتدئين باستخدام .NET والتدريب والفرص الهندسية التي تقدر التنفيذ الدقيق والتعلم المستمر.",
     email: "البريد الإلكتروني",
+    whatsapp: "واتساب",
     linkedin: "LinkedIn",
     github: "GitHub",
     footer: "نور الدين محمود / مهندس برمجيات",
@@ -244,8 +403,9 @@ export function ProfessionalHome({ locale }: { locale: Locale }) {
           <strong>Nour Eldeen</strong>
         </a>
         <nav aria-label={c.navLabel}>
-          <a href="#work">{c.work}</a>
           <a href="#about">{c.about}</a>
+          <a href="#experience">{c.experience}</a>
+          <a href="#work">{c.work}</a>
           <a href="#skills">{c.skills}</a>
           <a href="#contact">{c.contact}</a>
         </nav>
@@ -321,6 +481,15 @@ export function ProfessionalHome({ locale }: { locale: Locale }) {
             <small>{c.location}</small>
           </div>
         </aside>
+      </section>
+
+      <section className={styles.proofBand} aria-label={c.journeyEyebrow}>
+        {c.proofPoints.map(([value, label]) => (
+          <div key={label} data-reveal>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
       </section>
 
       <section id="work" className={styles.workSection}>
@@ -430,22 +599,65 @@ export function ProfessionalHome({ locale }: { locale: Locale }) {
       </section>
 
       <section id="about" className={styles.aboutSection}>
-        <div className={styles.aboutCopy} data-reveal>
+        <div className={styles.aboutLeft} data-reveal>
           <p className={styles.eyebrow}>{c.aboutEyebrow}</p>
           <h2>{c.aboutTitle}</h2>
           <p>{c.aboutBody}</p>
+          <p>{c.aboutBodySecondary}</p>
+          <div className={styles.capabilities}>
+            <h3>{c.capabilitiesTitle}</h3>
+            {c.capabilities.map(([title, description], index) => (
+              <article key={title}>
+                <span>0{index + 1}</span>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <div className={styles.principles} data-reveal>
-          <h3>{c.principlesTitle}</h3>
-          {c.principles.map(([title, description], index) => (
-            <article key={title}>
-              <span>0{index + 1}</span>
-              <div>
-                <h4>{title}</h4>
-                <p>{description}</p>
-              </div>
-            </article>
-          ))}
+
+        <div id="experience" className={styles.aboutRight} data-reveal>
+          <article className={styles.educationCard}>
+            <span className={styles.cardLabel}>{c.educationCardLabel}</span>
+            <h3>{c.degree}</h3>
+            <p>{c.academy}</p>
+            <div className={styles.educationMeta}>
+              <span>{c.graduation}</span>
+              <span>{c.gpa}</span>
+            </div>
+            <h4>{c.courseworkTitle}</h4>
+            <ul>
+              {c.coursework.map((course) => (
+                <li key={course}>{course}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article className={styles.trainingCard}>
+            <span className={styles.cardLabel}>{c.trainingCardLabel}</span>
+            <h3>{c.training}</h3>
+            <strong>{c.trainingTrack}</strong>
+            <p>{c.trainingDescription}</p>
+            <div className={styles.trainingOutcome}>
+              <span>01</span>
+              <p>{c.trainingOutcome}</p>
+            </div>
+          </article>
+
+          <article className={styles.credentialsPanel}>
+            <div>
+              <span className={styles.cardLabel}>37 / VERIFIED</span>
+              <h3>{c.credentialsTitle}</h3>
+              <p>{c.credentialsIntro}</p>
+            </div>
+            <ul>
+              {c.credentials.map((credential) => (
+                <li key={credential}>{credential}</li>
+              ))}
+            </ul>
+          </article>
         </div>
       </section>
 
@@ -457,39 +669,22 @@ export function ProfessionalHome({ locale }: { locale: Locale }) {
         <div className={styles.skillGrid}>
           {c.skillGroups.map(([title, ...items], index) => (
             <article key={title} data-reveal>
-              <span>0{index + 1}</span>
-              <h3>{title}</h3>
+              <div className={styles.skillCardHeader}>
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+              </div>
               <ul>
-                {items.map((item) => (
-                  <li key={item}>{item}</li>
+                {items.map((item, itemIndex) => (
+                  <li
+                    key={item}
+                    className={itemIndex < 3 ? styles.primarySkill : undefined}
+                  >
+                    {item}
+                  </li>
                 ))}
               </ul>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section className={styles.journeySection}>
-        <div data-reveal>
-          <p className={styles.eyebrow}>{c.journeyEyebrow}</p>
-          <h2>{c.journeyTitle}</h2>
-        </div>
-        <div className={styles.timeline} data-reveal>
-          <article>
-            <span>2027</span>
-            <div>
-              <h3>{c.degree}</h3>
-              <p>{c.academy}</p>
-              <small>{c.graduation}</small>
-            </div>
-          </article>
-          <article>
-            <span>DEPI</span>
-            <div>
-              <h3>{c.training}</h3>
-              <p>{c.trainingTrack}</p>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -499,6 +694,9 @@ export function ProfessionalHome({ locale }: { locale: Locale }) {
         <p>{c.contactBody}</p>
         <div className={styles.contactLinks}>
           <a href="mailto:noureldeendev@gmail.com">{c.email}</a>
+          <a href="https://wa.me/201556335858" target="_blank" rel="noreferrer">
+            {c.whatsapp} ↗
+          </a>
           <a
             href="https://linkedin.com/in/nour-eldeen-eg"
             target="_blank"

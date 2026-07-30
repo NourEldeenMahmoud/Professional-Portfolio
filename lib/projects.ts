@@ -7,7 +7,6 @@ export const professionalProjectSlugs = [
   "frontend-mini-projects",
   "blood-bank-desktop",
   "dvld",
-  "blood-bank-mobile",
 ] as const satisfies readonly ProjectSlug[];
 
 const includedSlugs = new Set<ProjectSlug>(professionalProjectSlugs);

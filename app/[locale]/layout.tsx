@@ -1,20 +1,35 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { MotionProvider } from "@/components/providers/motion-provider";
+import { Scrollbar } from "~/components/scrollbar";
+import { Sun } from "~/components/sun";
+import { copy } from "~/content/copy";
 import { isLocale, locales } from "~/lib/i18n";
+import { siteUrl } from "~/lib/site";
 import "../globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const viewport: Viewport = { themeColor: "#ffc62b" };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Nour Eldeen Mahmoud | .NET Software Engineer",
-    template: "%s | Nour Eldeen Mahmoud",
-  },
-  description:
-    ".NET-centered software engineer building dependable backend and full-stack systems.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const c = copy[locale];
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: c.title, template: `%s | ${c.name}` },
+    description: c.description,
+    openGraph: {
+      type: "website",
+      siteName: c.name,
+      locale: locale === "ar" ? "ar_EG" : "en_US",
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: c.name }],
+    },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
+  };
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -31,9 +46,15 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html
+      data-scroll-behavior="smooth"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        {children}
+        <Sun />
+        <Scrollbar />
       </body>
     </html>
   );

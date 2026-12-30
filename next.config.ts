@@ -1,25 +1,14 @@
 import type { NextConfig } from "next";
 
-const assetOrigin = new URL(
-  process.env.NEXT_PUBLIC_ASSET_ORIGIN ?? "https://www.noureldeendev.me",
-);
-
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: assetOrigin.protocol.replace(":", "") as "http" | "https",
-        hostname: assetOrigin.hostname,
-        port: assetOrigin.port,
-        pathname: "/**",
-      },
-    ],
-  },
-  async rewrites() {
+  devIndicators: false,
+  async redirects() {
     return [
       {
-        source: "/projects/:path*",
-        destination: `${assetOrigin.origin}/projects/:path*`,
+        source: "/:locale(en|ar)/projects/frontend-mini-projects",
+        destination:
+          "https://noureldeenmahmoud.github.io/frontend-mini-projects/",
+        permanent: false,
       },
     ];
   },

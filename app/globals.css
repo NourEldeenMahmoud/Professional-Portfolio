@@ -786,6 +786,10 @@ img {
 .tools {
   margin-block: 2rem;
 }
+/* The second copy of each row, for the running rows on phones. */
+.tools .again {
+  display: none;
+}
 .about .tools p {
   display: flex;
   flex-wrap: wrap;
@@ -2026,53 +2030,122 @@ a:hover > .mark circle {
     line-height: 1.25;
   }
 
-  /* About: a full-width picture, then the tools in straight columns. */
+  /* About: a poster. The picture sinks into the dark, the greeting stands
+     on it, and the tools run past underneath. */
   .about {
-    padding-block: 5rem 4rem;
+    padding-block: 0 3.5rem;
+    background: var(--ink);
+    color: #fff;
   }
   .about .wrap {
-    gap: 2.75rem;
+    width: 100%;
+    grid-template-rows: 50svh;
+    gap: 0;
   }
-  .portrait {
+  .about .wrap > div:last-child {
+    display: contents;
+  }
+  .about .wrap > div:last-child > :not(.tools) {
+    position: relative;
+    margin-inline: 1.25rem;
+  }
+  .about .portrait {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: stretch;
     max-width: none;
-    margin-inline-end: 0;
+    margin: 0;
+  }
+  .portrait > * {
+    translate: none;
+  }
+  .portrait .cast {
+    display: none;
   }
   .portrait img {
-    aspect-ratio: 1;
+    position: absolute;
+    inset: 0;
+    height: 100%;
     object-fit: cover;
-    object-position: 50% 22%;
+    object-position: 50% 0;
+    transform: none;
   }
-  .about .tools p,
-  .about .tools .core {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.3rem 1rem;
-    line-height: 1.4;
+  .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 42%, var(--ink) 88%);
   }
-  .about .tools p + p {
-    margin-block-start: 1rem;
-    padding-block-start: 1rem;
-    border-block-start: 3px solid var(--ink);
+  .about h2 {
+    grid-area: 2 / 1;
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+    font-weight: 900;
+  }
+  .about .lead {
+    grid-area: 3 / 1;
+    margin-block-start: 0.4rem;
+  }
+  .tools {
+    margin-block: 2.25rem 1.5rem;
+    overflow: clip;
+  }
+  .about .tools p {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+    width: max-content;
+    white-space: nowrap;
+    animation: run 26s linear infinite;
+  }
+  .about .tools span {
+    padding-inline-end: 1.5rem;
+  }
+  .about .tools .again {
+    display: inline;
   }
   .about .tools .core:first-child {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
     margin: 0;
-    font-size: clamp(2.1rem, 11vw, 2.9rem);
-    line-height: 1.14;
+    font-size: 3rem;
+    line-height: 1.2;
   }
   .about .tools .core:nth-child(2) {
-    font-size: 1.25rem;
+    animation-direction: reverse;
+    font-size: 2rem;
+    line-height: 1.45;
+    color: var(--sun);
   }
   .about .tools p:last-child {
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
+    animation-duration: 32s;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    font-weight: 500;
   }
-  [dir="rtl"] .tools p {
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+  .about .tools p {
+    flex-wrap: wrap;
+    width: auto;
+    padding-inline: 1.25rem;
+    animation: none;
+  }
+  .about .tools .core:first-child {
+    font-size: 2rem;
+  }
+  .about .tools .core:nth-child(2) {
+    font-size: 1.4rem;
+  }
+  [dir="rtl"] .about .tools p {
     direction: rtl;
   }
   [dir="rtl"] .tools span {
     direction: ltr;
-    text-align: right;
+    padding-inline: 1.5rem 0;
+  }
+  .about .tools .again {
+    display: none;
   }
 }

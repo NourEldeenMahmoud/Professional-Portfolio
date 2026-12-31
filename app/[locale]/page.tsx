@@ -195,6 +195,11 @@ export default async function Home({
                     {row.map((tool) => (
                       <span key={tool}>{tool}</span>
                     ))}
+                    {row.map((tool) => (
+                      <span key={tool} className="again" aria-hidden>
+                        {tool}
+                      </span>
+                    ))}
                   </p>
                 ))}
               </div>

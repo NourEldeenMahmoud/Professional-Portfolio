@@ -10,6 +10,7 @@ import { Mark } from "~/components/mark";
 import { Soon } from "~/components/soon";
 import { Top } from "~/components/top";
 import { Wall } from "~/components/wall";
+import { Windows } from "~/components/windows";
 import { copy, links, tools } from "~/content/copy";
 import { ofKind } from "~/content/projects";
 import { isLocale } from "~/lib/i18n";
@@ -115,11 +116,12 @@ export default async function Home({
             <h2 className="huge" data-cast>
               {c.desktop}
             </h2>
-            <div className="windows">
+            <Windows>
               {ofKind("desktop").map((project) => (
                 <Link
                   key={project.slug}
                   className="cabinet"
+                  draggable={false}
                   href={`/${locale}/projects/${project.slug}`}
                 >
                   <div className="app-window" data-lit="0">
@@ -164,7 +166,7 @@ export default async function Home({
                   </span>
                 </Link>
               ))}
-            </div>
+            </Windows>
           </div>
         </section>
 

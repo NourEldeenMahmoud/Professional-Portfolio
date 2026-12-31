@@ -974,6 +974,8 @@ img {
 }
 .cabinet {
   text-decoration: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .app-window {
   position: relative;

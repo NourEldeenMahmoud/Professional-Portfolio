@@ -25,15 +25,15 @@ const clamp = (n: number, low: number, high: number) =>
 /**
  * Each game has a miniature scene rendered from its own models.
  * They all turn to look at the pointer, or turn with the scroll where there is
- * none, and the page's sun throws their shadows. Staying on one opens a window
- * onto the real game; the whole tile leads to its page.
+ * none, and the page's sun throws their shadows. Staying on one, or holding a
+ * finger on it, opens a window onto the real game; a tap leads to its page.
+ * Touch screens also play the clips by themselves, one game at a time.
  */
 export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
   const wall = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) return;
     const sun = document.querySelector<HTMLElement>("[data-sun]");
 
     const items = [...wall.current!.querySelectorAll<HTMLElement>("a")].map(
@@ -49,6 +49,8 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
         sheet: null as ImageBitmap | null,
         near: false,
         hover: false,
+        held: false,
+        timer: 0,
         lift: 0,
         turn: 0,
         drawn: "",
@@ -255,7 +257,7 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
     const open = (item: Item) => {
       item.hover = true;
       wake();
-      item.video
+      return item.video
         .play()
         .then(() => {
           if (item.hover && !signal.aborted) item.el.classList.add("playing");
@@ -263,6 +265,7 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
         .catch(() => {});
     };
     const close = (item: Item) => {
+      clearTimeout(item.timer);
       item.hover = false;
       item.el.classList.remove("playing");
       // Keep the clip moving until the closing transition finishes.
@@ -272,18 +275,123 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
       });
       wake();
     };
+    // Without a mouse nobody discovers the clips, so the games take turns.
+    const saving = (navigator as { connection?: { saveData?: boolean } })
+      .connection?.saveData;
+    const tours = !still && !saving && matchMedia("(hover: none)").matches;
+    let onScreen = false;
+    let holding = false;
+    let touring: Item | null = null;
+    let last = -1;
+    let clock = 0;
+    const stop = () => {
+      clearTimeout(clock);
+      if (touring) close(touring);
+      touring = null;
+    };
+    const next = () => {
+      stop();
+      if (!tours || !onScreen || holding || document.hidden) return;
+      const order = items.map((_, i) => (last + 1 + i) % items.length);
+      const index = order.find((i) => {
+        const box = items[i]!.el.getBoundingClientRect();
+        const middle = box.top + box.height / 2;
+        return middle > 0 && middle < innerHeight;
+      });
+      if (index === undefined) {
+        clock = window.setTimeout(next, 800);
+        return;
+      }
+      last = index;
+      const item = items[index]!;
+      touring = item;
+      // Give a slow connection a while, then move on.
+      clock = window.setTimeout(next, 9000);
+      void open(item).then(() => {
+        if (touring !== item || item.video.paused) return;
+        clearTimeout(clock);
+        clock = window.setTimeout(next, 4500);
+      });
+    };
+    const inView = new IntersectionObserver(
+      ([entry]) => {
+        const now = (entry?.intersectionRatio ?? 0) >= 0.35;
+        if (now === onScreen) return;
+        onScreen = now;
+        if (now) next();
+        else stop();
+      },
+      { threshold: [0, 0.35] },
+    );
+    if (tours) {
+      inView.observe(wall.current!);
+      document.addEventListener("visibilitychange", next, { signal });
+    }
+
     for (const item of items) {
       const { el } = item;
-      near.observe(el);
-      item.model.addEventListener(
-        "pointerenter",
-        (event) => event.pointerType === "mouse" && open(item),
+      // With motion off the scenes stand still, but a held finger still plays.
+      if (!still) near.observe(el);
+      el.addEventListener(
+        "pointerdown",
+        (event) => {
+          item.held = false;
+          if (event.pointerType === "mouse") return;
+          item.video.preload = "auto";
+          clearTimeout(item.timer);
+          item.timer = window.setTimeout(() => {
+            item.held = true;
+            holding = true;
+            if (touring === item) touring = null;
+            stop();
+            void open(item);
+          }, 220);
+        },
         { signal },
       );
-      el.addEventListener("pointerleave", () => close(item), { signal });
+      // While holding: no page scroll, no link menu, and no visit on release.
+      el.addEventListener(
+        "touchmove",
+        (event) => item.held && event.cancelable && event.preventDefault(),
+        { signal, passive: false },
+      );
+      el.addEventListener(
+        "contextmenu",
+        (event) => {
+          if ((event as PointerEvent).pointerType !== "mouse")
+            event.preventDefault();
+        },
+        { signal },
+      );
+      el.addEventListener(
+        "click",
+        (event) => {
+          if (item.held) event.preventDefault();
+          item.held = false;
+        },
+        { signal },
+      );
+      item.model.addEventListener(
+        "pointerenter",
+        (event) => !still && event.pointerType === "mouse" && open(item),
+        { signal },
+      );
+      el.addEventListener(
+        "pointerleave",
+        (event) => {
+          clearTimeout(item.timer);
+          if (event.pointerType === "mouse") close(item);
+          else if (item.held) {
+            close(item);
+            holding = false;
+            if (onScreen) clock = window.setTimeout(next, 1500);
+          }
+        },
+        { signal },
+      );
       el.addEventListener(
         "focus",
-        () => el.matches(":focus-visible") && open(item),
+        () => !still && el.matches(":focus-visible") && open(item),
         { signal },
       );
       el.addEventListener("blur", () => close(item), { signal });
@@ -303,8 +411,11 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
     return () => {
       off.abort();
       near.disconnect();
+      inView.disconnect();
+      clearTimeout(clock);
       cancelAnimationFrame(frame);
       items.forEach((item) => {
+        clearTimeout(item.timer);
         item.sheet?.close();
         item.video.pause();
       });
@@ -321,6 +432,7 @@ export function Wall({ title, tiles }: { title: string; tiles: Tile[] }) {
           <li key={tile.name}>
             <Link
               prefetch={false}
+              draggable={false}
               href={tile.href}
               style={
                 {

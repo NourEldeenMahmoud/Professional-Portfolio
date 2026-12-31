@@ -21,28 +21,42 @@ export function Soon({
 
   useEffect(() => {
     const el = ref.current!;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // With motion off the light stops wandering but still follows a hand.
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let visible = false;
-    let until = 0; // the pointer leads until this time
-    const aim = { x: 0.2, y: 0.45 };
+    let until = 0; // the pointer or finger leads until this time
+    const aim = still ? { x: 0.5, y: 0.46 } : { x: 0.2, y: 0.45 };
     const at = { ...aim };
     const step = (now: number) => {
-      if (now > until) {
+      const led = now < until;
+      if (!led && !still) {
         aim.x = 0.5 + Math.sin(now / 1900) * 0.38;
         aim.y = 0.46 + Math.sin(now / 1300) * 0.12;
       }
-      at.x += (aim.x - at.x) * 0.08;
-      at.y += (aim.y - at.y) * 0.08;
+      const pull = led ? 0.2 : 0.08;
+      at.x += (aim.x - at.x) * pull;
+      at.y += (aim.y - at.y) * pull;
       el.style.setProperty("--x", `${(at.x * 100).toFixed(2)}%`);
       el.style.setProperty("--y", `${(at.y * 100).toFixed(2)}%`);
       if (visible) frame = requestAnimationFrame(step);
     };
-    const lead = (event: PointerEvent) => {
+    const lead = ({
+      clientX,
+      clientY,
+    }: {
+      clientX: number;
+      clientY: number;
+    }) => {
       const box = el.getBoundingClientRect();
-      aim.x = (event.clientX - box.left) / box.width;
-      aim.y = (event.clientY - box.top) / box.height;
+      aim.x = (clientX - box.left) / box.width;
+      aim.y = (clientY - box.top) / box.height;
       until = performance.now() + 1600;
+    };
+    // Pointer events stop once a touch scrolls the page; touch events do not.
+    const touch = (event: TouchEvent) => {
+      const finger = event.touches[0];
+      if (finger) lead(finger);
     };
     const seen = new IntersectionObserver(([entry]) => {
       visible = !!entry?.isIntersecting;
@@ -51,10 +65,14 @@ export function Soon({
     });
     seen.observe(el);
     el.addEventListener("pointermove", lead);
+    el.addEventListener("touchstart", touch, { passive: true });
+    el.addEventListener("touchmove", touch, { passive: true });
     return () => {
       seen.disconnect();
       cancelAnimationFrame(frame);
       el.removeEventListener("pointermove", lead);
+      el.removeEventListener("touchstart", touch);
+      el.removeEventListener("touchmove", touch);
     };
   }, []);
 

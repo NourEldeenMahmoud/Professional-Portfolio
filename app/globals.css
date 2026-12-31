@@ -707,6 +707,8 @@ img {
   min-height: 34rem;
   background: #150a12;
   overflow: clip;
+  /* Sideways drags move the light; up and down still scrolls. */
+  touch-action: pan-y;
 }
 .soon > div {
   position: absolute;
@@ -844,6 +846,11 @@ img {
   background: var(--ground);
   text-decoration: none;
   overflow: clip;
+}
+/* A held finger plays the game instead of selecting the link. */
+.wall a {
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .wall a:focus-visible {
   outline-offset: -6px;

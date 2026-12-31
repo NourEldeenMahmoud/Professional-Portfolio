@@ -1024,6 +1024,47 @@ img {
     transform: none;
   }
 }
+/* No mouse to hover with: the two windows change screens in turn. */
+@media (hover: none) {
+  .app-screens img + img {
+    animation: next-screen 6.4s infinite;
+  }
+  .cabinet + .cabinet img + img {
+    animation-delay: -3.2s;
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .app-screens img + img {
+    transform: none;
+    animation-name: fade-screen;
+  }
+}
+@keyframes next-screen {
+  0%,
+  42% {
+    transform: translateY(101%);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  54%,
+  90% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  100% {
+    transform: translateY(101%);
+  }
+}
+@keyframes fade-screen {
+  0%,
+  44%,
+  100% {
+    opacity: 0;
+  }
+  52%,
+  92% {
+    opacity: 1;
+  }
+}
 .app-caption {
   position: relative;
   margin-block-start: 1rem;

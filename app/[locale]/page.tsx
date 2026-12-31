@@ -191,20 +191,21 @@ export default async function Home({
               </p>
               <div className="tools" data-rise dir="ltr">
                 {tools.map((row, index) => (
-                  <p key={row[0]} className={index < 2 ? "core" : ""}>
+                  <p
+                    key={row[0]}
+                    className={index < 2 ? "core" : ""}
+                    data-label={[c.backend, "", c.also][index]}
+                  >
                     {row.map((tool) => (
                       <span key={tool}>{tool}</span>
-                    ))}
-                    {row.map((tool) => (
-                      <span key={tool} className="again" aria-hidden>
-                        {tool}
-                      </span>
                     ))}
                   </p>
                 ))}
               </div>
-              <p data-rise>{c.study}</p>
-              <p data-rise>
+              <p data-rise data-label={c.studies}>
+                <b>{c.study}</b>
+              </p>
+              <p data-rise data-label="">
                 <a href={links.notes} target="_blank" rel="noreferrer">
                   {c.notes}
                 </a>

@@ -786,9 +786,8 @@ img {
 .tools {
   margin-block: 2rem;
 }
-/* The second copy of each row, for the running rows on phones. */
-.tools .again {
-  display: none;
+.about b {
+  font-weight: inherit;
 }
 .about .tools p {
   display: flex;
@@ -2030,27 +2029,16 @@ a:hover > .mark circle {
     line-height: 1.25;
   }
 
-  /* About: a poster. The picture sinks into the dark, the greeting stands
-     on it, and the tools run past underneath. */
+  /* About: two equal halves, the picture and a block of words as wide and as
+     tall as it. */
   .about {
-    padding-block: 0 3.5rem;
-    background: var(--ink);
-    color: #fff;
+    padding-block: 5rem 3.5rem;
   }
   .about .wrap {
-    width: 100%;
-    grid-template-rows: 50svh;
-    gap: 0;
-  }
-  .about .wrap > div:last-child {
-    display: contents;
-  }
-  .about .wrap > div:last-child > :not(.tools) {
-    position: relative;
-    margin-inline: 1.25rem;
+    grid-template-rows: 1fr 1fr;
+    gap: 3rem;
   }
   .about .portrait {
-    grid-area: 1 / 1 / 4 / 2;
     align-self: stretch;
     max-width: none;
     margin: 0;
@@ -2058,94 +2046,71 @@ a:hover > .mark circle {
   .portrait > * {
     translate: none;
   }
-  .portrait .cast {
-    display: none;
-  }
   .portrait img {
     position: absolute;
     inset: 0;
     height: 100%;
     object-fit: cover;
     object-position: 50% 0;
-    transform: none;
-  }
-  .portrait::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 42%, var(--ink) 88%);
   }
   .about h2 {
-    grid-area: 2 / 1;
-    font-size: clamp(2.6rem, 13vw, 3.6rem);
+    font-size: 13vw;
+    line-height: 1.05;
     font-weight: 900;
   }
+  [dir="rtl"] .about h2 {
+    line-height: 1.25;
+  }
   .about .lead {
-    grid-area: 3 / 1;
-    margin-block-start: 0.4rem;
+    margin-block: 0.6rem 1.4rem;
+    font-size: 4.9vw;
   }
+  /* A plain table: what it is on one side, two straight columns beside it. */
   .tools {
-    margin-block: 2.25rem 1.5rem;
-    overflow: clip;
-  }
-  .about .tools p {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0;
-    width: max-content;
-    white-space: nowrap;
-    animation: run 26s linear infinite;
-  }
-  .about .tools span {
-    padding-inline-end: 1.5rem;
-  }
-  .about .tools .again {
-    display: inline;
-  }
-  .about .tools .core:first-child {
     margin: 0;
-    font-size: 3rem;
-    line-height: 1.2;
   }
-  .about .tools .core:nth-child(2) {
-    animation-direction: reverse;
-    font-size: 2rem;
-    line-height: 1.45;
-    color: var(--sun);
-  }
-  .about .tools p:last-child {
-    animation-duration: 32s;
-    font-size: 1.25rem;
-    line-height: 1.8;
-    font-weight: 500;
-  }
-}
-@keyframes run {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (max-width: 600px) and (prefers-reduced-motion: reduce) {
-  .about .tools p {
-    flex-wrap: wrap;
-    width: auto;
-    padding-inline: 1.25rem;
-    animation: none;
-  }
-  .about .tools .core:first-child {
-    font-size: 2rem;
-  }
-  .about .tools .core:nth-child(2) {
-    font-size: 1.4rem;
-  }
-  [dir="rtl"] .about .tools p {
+  [dir="rtl"] .tools {
     direction: rtl;
   }
-  [dir="rtl"] .tools span {
-    direction: ltr;
-    padding-inline: 1.5rem 0;
+  .about .tools p,
+  .about .tools .core,
+  .about .tools .core:first-child,
+  .about [data-label] {
+    display: grid;
+    grid-template-columns: 22vw 1fr 1fr;
+    gap: 0 0.5rem;
+    margin: 0;
+    font-size: 4.2vw;
+    font-weight: 500;
+    line-height: 1.85;
+    letter-spacing: 0;
   }
-  .about .tools .again {
-    display: none;
+  .about .tools .core,
+  .about .tools .core:first-child {
+    font-weight: 750;
+  }
+  .about [data-label]:not([data-label=""]) {
+    padding-block-start: 0.55rem;
+    border-block-start: 2px solid var(--ink);
+  }
+  .about [data-label]::before {
+    content: attr(data-label);
+    grid-row: 1 / span 4;
+    font-weight: 500;
+  }
+  .about .tools p:not(:first-child) {
+    padding-block-end: 0.55rem;
+  }
+  .about .tools span {
+    direction: ltr;
+    white-space: nowrap;
+  }
+  [dir="rtl"] .tools span {
+    text-align: right;
+  }
+  .about [data-label] > :is(a, b) {
+    grid-column: 2 / 4;
+    justify-self: start;
+    font-weight: 500;
   }
 }

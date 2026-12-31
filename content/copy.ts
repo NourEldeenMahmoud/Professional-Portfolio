@@ -45,6 +45,10 @@ const en = {
   aboutText: "Backend first. I learn the rest when a product needs it.",
   study: "Computer science, graduating 2027. DEPI full-stack .NET track.",
   notes: "My study notes",
+  // Labels beside the tools, on phones.
+  backend: "Backend",
+  also: "Also",
+  studies: "Studies",
   photo:
     "Nour Eldeen standing by the glass roof of the Bibliotheca Alexandrina",
   contactTitle: "Need someone on the backend?",
@@ -93,6 +97,9 @@ const ar: typeof en = {
   aboutText: "الباك إند أولًا، والباقي أتعلمه حين يحتاجه المنتج.",
   study: "علوم حاسب، تخرج 2027. مسار الفل ستاك ‎.NET في DEPI.",
   notes: "ملخصاتي الدراسية",
+  backend: "باك إند",
+  also: "وأيضًا",
+  studies: "الدراسة",
   photo: "نور الدين واقفًا بجوار السقف الزجاجي لمكتبة الإسكندرية",
   contactTitle: "تحتاج إلى مطور باك إند؟",
   copy: "انسخ البريد",

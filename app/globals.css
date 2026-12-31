@@ -1942,3 +1942,99 @@ a:hover > .mark circle {
     bottom: -4%;
   }
 }
+
+/* Phones: the menu is five full-width bands, one colour for each section. */
+@media (max-width: 600px) {
+  .menu ul {
+    width: 100%;
+    align-content: stretch;
+    gap: 0;
+    padding: 0;
+  }
+  .menu li {
+    align-content: center;
+    padding: 0.8rem 1.25rem;
+    background: var(--band);
+  }
+  .menu li:nth-child(1) {
+    --band: #6ba4ff;
+  }
+  .menu li:nth-child(2) {
+    --band: #ff8a3d;
+  }
+  .menu li:nth-child(3) {
+    --band: #f4f1ea;
+  }
+  .menu li:nth-child(4) {
+    --band: var(--glass);
+  }
+  .menu li:nth-child(5) {
+    --band: var(--sun);
+  }
+  .menu .to {
+    font-size: 2.1rem;
+  }
+  .kids {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 0 1rem;
+    margin-block-start: 0.15rem;
+  }
+  .kids a {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    font-size: clamp(0.875rem, 4.2vw, 1rem);
+    line-height: 1.25;
+  }
+
+  /* About: a full-width picture, then the tools in straight columns. */
+  .about {
+    padding-block: 5rem 4rem;
+  }
+  .about .wrap {
+    gap: 2.75rem;
+  }
+  .portrait {
+    max-width: none;
+    margin-inline-end: 0;
+  }
+  .portrait img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+  .about .tools p,
+  .about .tools .core {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 1rem;
+    line-height: 1.4;
+  }
+  .about .tools p + p {
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 3px solid var(--ink);
+  }
+  .about .tools .core:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    font-size: clamp(2.1rem, 11vw, 2.9rem);
+    line-height: 1.14;
+  }
+  .about .tools .core:nth-child(2) {
+    font-size: 1.25rem;
+  }
+  .about .tools p:last-child {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+  [dir="rtl"] .tools p {
+    direction: rtl;
+  }
+  [dir="rtl"] .tools span {
+    direction: ltr;
+    text-align: right;
+  }
+}

@@ -1943,7 +1943,7 @@ a:hover > .mark circle {
   }
 }
 
-/* Phones: the menu is five full-width bands, one colour for each section. */
+/* Phones: the menu is one white sheet, ruled into its sections. */
 @media (max-width: 600px) {
   .menu ul {
     width: 100%;
@@ -1953,23 +1953,11 @@ a:hover > .mark circle {
   }
   .menu li {
     align-content: center;
-    padding: 0.8rem 1.25rem;
-    background: var(--band);
+    margin-inline: 1.25rem;
+    padding-block: 0.8rem;
   }
-  .menu li:nth-child(1) {
-    --band: #6ba4ff;
-  }
-  .menu li:nth-child(2) {
-    --band: #ff8a3d;
-  }
-  .menu li:nth-child(3) {
-    --band: #f4f1ea;
-  }
-  .menu li:nth-child(4) {
-    --band: var(--glass);
-  }
-  .menu li:nth-child(5) {
-    --band: var(--sun);
+  .menu li + li {
+    border-block-start: 3px solid var(--ink);
   }
   .menu .to {
     font-size: 2.1rem;
